@@ -11,35 +11,32 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
-                echo 'Checking out source code'
                 checkout scm
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building Maven project'
                 sh 'mvn clean compile'
             }
         }
 
         stage('Unit Test') {
             steps {
-                echo 'Running unit tests'
                 sh 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Packaging application'
                 sh 'mvn package -DskipTests'
+                sh 'ls -lh target/'
             }
         }
 
         stage('Archive Artifacts') {
             steps {
-                archiveArtifacts artifacts: 'target/*.jar',
+                archiveArtifacts artifacts: 'target/*.war',
                                  fingerprint: true
             }
         }
@@ -51,7 +48,7 @@ pipeline {
         }
 
         failure {
-            echo 'Build failed. Check Jenkins console output.'
+            echo 'Build failed! Check console output.'
         }
 
         always {
@@ -59,3 +56,4 @@ pipeline {
         }
     }
 }
+
